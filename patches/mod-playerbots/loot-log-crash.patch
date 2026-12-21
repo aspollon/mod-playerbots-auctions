@@ -1,10 +1,10 @@
 diff --git a/conf/playerbots.conf.dist b/conf/playerbots.conf.dist
-index 6c14d1e2..8bd8ea01 100644
+index 058e95d4..a1b6d8c4 100644
 --- a/conf/playerbots.conf.dist
 +++ b/conf/playerbots.conf.dist
-@@ -3442,9 +3442,16 @@ AiPlayerbot.CoaWorld.Guilds.PlayerGuildProfessions = 1
- AiPlayerbot.CoaWorld.Guilds.PlayerGuildTeach = 1
- AiPlayerbot.CoaWorld.Events.Addon = 1
+@@ -3798,9 +3798,16 @@ AiPlayerbot.CoaWorld.RaidSim.ZulGurubBots = 10
+ AiPlayerbot.CoaWorld.RaidSim.ZulGurubWeekday = 5
+ AiPlayerbot.CoaWorld.RaidSim.MinItemLevel = 58
  
 +# Write the rare finds of the bots to the "playerbots.loot" logger.
 +# Off by default: the hook runs on every bot loot, so a server that does not want
@@ -22,10 +22,10 @@ index 6c14d1e2..8bd8ea01 100644
  # find a handful a day, where blues arrive all the time.
  # Default: 3 (rare)
 diff --git a/src/PlayerbotAIConfig.cpp b/src/PlayerbotAIConfig.cpp
-index e19b7e90..27c9c5f9 100644
+index 53e9114b..d04ee519 100644
 --- a/src/PlayerbotAIConfig.cpp
 +++ b/src/PlayerbotAIConfig.cpp
-@@ -979,6 +979,7 @@ bool PlayerbotAIConfig::Initialize()
+@@ -982,6 +982,7 @@ bool PlayerbotAIConfig::Initialize()
          for (std::string const& name : names)
              coaHealsExcluded.insert(name);
      }
@@ -34,10 +34,10 @@ index e19b7e90..27c9c5f9 100644
      autoLearnQuestSpells = sConfigMgr->GetOption<bool>("AiPlayerbot.AutoLearnQuestSpells", true);
      autoTeleportForLevel = sConfigMgr->GetOption<bool>("AiPlayerbot.AutoTeleportForLevel", false);
 diff --git a/src/PlayerbotAIConfig.h b/src/PlayerbotAIConfig.h
-index 64dca873..fb88bb27 100644
+index 9253dd1b..a34cacc1 100644
 --- a/src/PlayerbotAIConfig.h
 +++ b/src/PlayerbotAIConfig.h
-@@ -523,6 +523,7 @@ public:
+@@ -525,6 +525,7 @@ public:
      bool coaBotDamageVsPlayers = false;
      uint32 zoneCrowdLimit;
      std::set<std::string> coaHealsExcluded;
@@ -46,10 +46,10 @@ index 64dca873..fb88bb27 100644
      bool autoDoQuests;
      bool enableNewRpgStrategy;
 diff --git a/src/Script/Playerbots.cpp b/src/Script/Playerbots.cpp
-index 3561f4be..1331e12a 100644
+index 4d589e19..937c17fc 100644
 --- a/src/Script/Playerbots.cpp
 +++ b/src/Script/Playerbots.cpp
-@@ -115,7 +115,9 @@ public:
+@@ -130,7 +130,9 @@ public:
      // What the bots bring back. Only the finds worth a line, and only from bots: a server watching
      // its bots wants to know what dropped, not to read every piece of linen cloth. The bar is
      // AiPlayerbot.LootLogMinQuality (3, rare, by default; 4 for epics only).
@@ -60,7 +60,7 @@ index 3561f4be..1331e12a 100644
      void OnPlayerLootItem(Player* player, Item* item, uint32 count, ObjectGuid lootguid) override
      {
          if (!player || !item || !GET_PLAYERBOT_AI(player))
-@@ -124,6 +126,9 @@ public:
+@@ -139,6 +141,9 @@ public:
          // What an alt on a gathering mission gathers is mailed to its owner at the end.
          sCoaMissionMgr.OnLoot(player, item, count, lootguid);
  
