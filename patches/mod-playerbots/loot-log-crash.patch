@@ -1,10 +1,10 @@
 diff --git a/conf/playerbots.conf.dist b/conf/playerbots.conf.dist
-index 058e95d4..a1b6d8c4 100644
+index 2f1d10ac..84ea5ad8 100644
 --- a/conf/playerbots.conf.dist
 +++ b/conf/playerbots.conf.dist
-@@ -3798,9 +3798,16 @@ AiPlayerbot.CoaWorld.RaidSim.ZulGurubBots = 10
- AiPlayerbot.CoaWorld.RaidSim.ZulGurubWeekday = 5
- AiPlayerbot.CoaWorld.RaidSim.MinItemLevel = 58
+@@ -3838,9 +3838,16 @@ AiPlayerbot.CoaWorld.SimExcludeBots = ""
+ 
+ AiPlayerbot.CoaWorld.SimGuildGroups = 1
  
 +# Write the rare finds of the bots to the "playerbots.loot" logger.
 +# Off by default: the hook runs on every bot loot, so a server that does not want
@@ -34,7 +34,7 @@ index 53e9114b..d04ee519 100644
      autoLearnQuestSpells = sConfigMgr->GetOption<bool>("AiPlayerbot.AutoLearnQuestSpells", true);
      autoTeleportForLevel = sConfigMgr->GetOption<bool>("AiPlayerbot.AutoTeleportForLevel", false);
 diff --git a/src/PlayerbotAIConfig.h b/src/PlayerbotAIConfig.h
-index 9253dd1b..a34cacc1 100644
+index bcd33aba..fc8dd61b 100644
 --- a/src/PlayerbotAIConfig.h
 +++ b/src/PlayerbotAIConfig.h
 @@ -525,6 +525,7 @@ public:
@@ -46,7 +46,7 @@ index 9253dd1b..a34cacc1 100644
      bool autoDoQuests;
      bool enableNewRpgStrategy;
 diff --git a/src/Script/Playerbots.cpp b/src/Script/Playerbots.cpp
-index 4d589e19..937c17fc 100644
+index 78d387f3..b6855faa 100644
 --- a/src/Script/Playerbots.cpp
 +++ b/src/Script/Playerbots.cpp
 @@ -130,7 +130,9 @@ public:
